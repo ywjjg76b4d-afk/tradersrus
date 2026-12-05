@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traders R Us | Builder for businesses and homes</title>
+<meta name="description" content="Traders R Us is a sole trader builder for businesses and homes. Office and shop fit-outs, commercial refurbishment, extensions, renovations, kitchens and bathrooms. The builder who quotes your job is the builder who does it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Reenie+Beanie&display=swap" rel="stylesheet">
+
+<script>
+/* ------------------------------------------------------------------
+   BUSINESS DETAILS: fill these in and the whole page updates.
+   Anything left empty shows as a dashed "to add" marker and the
+   yellow draft bar stays at the top of the page.
+------------------------------------------------------------------- */
+const BUSINESS = {
+  owner:   "",   // the trader's own name, e.g. "Sam Example"
+  phone:   "",   // e.g. "07000 000000"
+  email:   "",   // where quote requests are sent
+  area:    "",   // e.g. "Leeds and West Yorkshire"
+  address: ""    // address where documents can be served (see footer)
+};
+</script>
+
+<style>
+  :root {
+    --plaster: #E7C8B7;        /* dry finishing plaster */
+    --plaster-wet: #C99C86;    /* the patch that's still drying */
+    --mist: #F7F2EC;           /* mist coat white */
+    --brick: #1F2A38;          /* blue engineering brick */
+    --brick-soft: #47566A;
+    --chalk: #2B5FD9;          /* chalk-line blue */
+    --site: #FFD60A;           /* site yellow */
+    --pencil: #54504C;         /* graphite on plaster */
+
+    --display: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
+    --body: "Bricolage Grotesque", Arial, sans-serif;
+    --hand: "Reenie Beanie", "Bradley Hand", cursive;
+
+    --gutter: clamp(1.25rem, 5vw, 4.5rem);
+    --measure: 34rem;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--brick);
+    background: var(--plaster);
+  }
+  h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
+  ol, ul { list-style: none; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--chalk); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { padding-inline: var(--gutter); max-width: 82rem; margin-inline: auto; }
+
+  .display {
+    font-family: var(--display);
+    font-stretch: 75%;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 0.95;
+  }
+
+  /* ---------- draft bar ---------- */
+  .draft {
+    background: var(--site);
+    color: var(--brick);
+    font-size: .9375rem;
+    padding: .6rem var(--gutter);
+    border-bottom: 2px solid var(--brick);
+  }
+  [hidden] { display: none !important; }
+  .todo {
+    border: 1.5px dashed currentColor;
+    padding: 0 .35em;
+    border-radius: 3px;
+    font-style: normal;
+    opacity: .8;
+    white-space: nowrap;
+  }
+
+  /* ---------- plaster surface ---------- */
+  .plaster {
+    background-color: var(--plaster);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38  0 0 0 0 .22  0 0 0 0 .16  0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(120% 70% at 105% 108%, var(--plaster-wet) 0%, rgba(201,156,134,.55) 28%, transparent 60%),
+      radial-gradient(60% 40% at -5% 100%, rgba(201,156,134,.5) 0%, transparent 70%),
+      linear-gradient(100deg, rgba(255,255,255,.14) 0%, transparent 30%, rgba(255,255,255,.08) 55%, transparent 80%);
+  }
+
+  /* ---------- header ---------- */
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.25rem;
+  }
+  .wordmark {
+    font-size: 1.75rem;
+    text-decoration: none;
+    line-height: 1;
+  }
+  .top nav ul { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.25rem); }
+  .top nav a { text-decoration: none; font-weight: 500; }
+  .top nav a:hover { text-decoration: underline; text-decoration-color: var(--chalk); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+
+  .btn {
+    display: inline-block;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--brick);
+    background: var(--site);
+    border: 2px solid var(--brick);
+    border-radius: 4px;
+    padding: .7rem 1.15rem;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--brick);
+    transition: transform .08s, box-shadow .08s;
+  }
+  .btn:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--brick); }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--brick); }
+  .btn.plain { background: transparent; box-shadow: none; }
+  .btn.plain:hover { background: rgba(31,42,56,.07); transform: none; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; }
+  .hero-body {
+    position: relative;
+    padding-block: clamp(2.5rem, 8vw, 6.5rem) clamp(3.5rem, 9vw, 7.5rem);
+  }
+  .hero h1 {
+    font-size: clamp(2.75rem, 8.2vw, 7rem);
+    max-width: 13ch;
+    text-wrap: balance;
+  }
+  .chalkline {
+    display: block;
+    width: min(100%, 60rem);
+    height: 14px;
+    margin-block: clamp(1.25rem, 3vw, 2.25rem);
+    background: linear-gradient(transparent 0 2px, rgba(43,95,217,.22) 2px 5px, var(--chalk) 5px 9px, rgba(43,95,217,.22) 9px 12px, transparent 12px);
+    -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 211px, rgba(0,0,0,.35) 211px 218px, #000 218px 389px, rgba(0,0,0,.55) 389px 393px, #000 393px 640px, rgba(0,0,0,.25) 640px 651px);
+    mask-image: repeating-linear-gradient(90deg, #000 0 211px, rgba(0,0,0,.35) 211px 218px, #000 218px 389px, rgba(0,0,0,.55) 389px 393px, #000 393px 640px, rgba(0,0,0,.25) 640px 651px);
+  }
+  .hero .lede { max-width: var(--measure); font-size: 1.25rem; line-height: 1.45; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; align-items: center; }
+
+  /* pencil marks left on the wall: decoration only */
+  .pencil {
+    position: absolute;
+    font-family: var(--hand);
+    color: var(--pencil);
+    font-size: 1.9rem;
+    line-height: 1;
+    opacity: .72;
+    pointer-events: none;
+    user-select: none;
+  }
+  .pencil svg { display: block; overflow: visible; }
+  .pencil path, .pencil line { stroke: var(--pencil); stroke-width: 1.6; fill: none; stroke-linecap: round; }
+  .p-height { right: 6%; top: 9%; height: 62%; display: flex; align-items: center; gap: .5rem; }
+  .p-height svg { height: 100%; width: 22px; }
+  .p-height span { transform: rotate(-4deg); }
+  .p-socket { right: 21%; bottom: 13%; transform: rotate(3deg); display: flex; align-items: center; gap: .6rem; }
+  .p-level { right: 23%; top: 14%; transform: rotate(-6deg); }
+  @media (max-width: 62rem) { .pencil { display: none; } }
+
+  /* ---------- sections ---------- */
+  section { padding-block: clamp(3.5rem, 9vw, 7rem); }
+  section h2 { font-size: clamp(2.1rem, 5vw, 3.75rem); margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+
+  /* services: mist coat */
+  .work { background: var(--mist); }
+  .sides {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 3rem clamp(2rem, 6vw, 5rem);
+  }
+  .side h3 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-stretch: 80%; }
+  .side .who { color: var(--brick-soft); margin-block: .5rem 1.5rem; max-width: 28rem; }
+  .work .job {
+    padding-block: 1.15rem 1.25rem;
+    border-top: 2px solid var(--chalk);
+  }
+  .work dt { font-family: var(--display); font-stretch: 85%; font-weight: 700; font-size: 1.5rem; line-height: 1.15; }
+  .work dd { color: var(--brick-soft); margin-top: .3rem; max-width: 30rem; }
+  .work .aside { margin-top: 2rem; max-width: var(--measure); }
+  .work .aside a { text-decoration-color: var(--chalk); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+  /* process: blue brick, stretcher bond */
+  .steps {
+    color: var(--mist);
+    background-color: var(--brick);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='84'%3E%3Cg stroke='%23ffffff' stroke-opacity='.07' stroke-width='3'%3E%3Cpath d='M0 1.5H132M0 43.5H132M1.5 0V42M67.5 42V84'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .steps ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 2.25rem clamp(1.5rem, 3vw, 2.75rem);
+    counter-reset: step;
+  }
+  .steps li { counter-increment: step; }
+  .steps li::before {
+    content: counter(step);
+    display: block;
+    font-family: var(--display);
+    font-stretch: 75%;
+    font-weight: 800;
+    font-size: 4.5rem;
+    line-height: .9;
+    color: var(--site);
+    margin-bottom: .75rem;
+  }
+  .steps h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.2; margin-bottom: .35rem; }
+  .steps p { color: #C9D2DD; }
+
+  /* contact: back on the plaster */
+  .quote-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  @media (max-width: 52rem) { .quote-grid { grid-template-columns: 1fr; } }
+  .direct p { max-width: 26rem; }
+  .direct dl { margin-top: 1.75rem; display: grid; gap: 1.1rem; }
+  .direct dt { font-size: .9375rem; color: var(--brick-soft); }
+  .direct dd { font-family: var(--display); font-stretch: 80%; font-weight: 700; font-size: clamp(1.5rem, 3.2vw, 2.25rem); line-height: 1.15; overflow-wrap: anywhere; }
+  .direct dd a { text-decoration: none; }
+  .direct dd a:hover { text-decoration: underline; text-decoration-color: var(--chalk); text-underline-offset: 6px; }
+  .direct dd .todo { font-family: var(--body); font-stretch: 100%; font-weight: 400; font-size: 1rem; }
+
+  form {
+    background: var(--mist);
+    border: 2px solid var(--brick);
+    border-radius: 6px;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.25rem;
+    box-shadow: 6px 6px 0 rgba(31,42,56,.18);
+  }
+  form .full { grid-column: 1 / -1; }
+  @media (max-width: 34rem) { form { grid-template-columns: 1fr; } }
+  label { display: block; font-weight: 600; font-size: .9375rem; margin-bottom: .3rem; }
+  input, select, textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--brick);
+    background: #fff;
+    border: 1.5px solid var(--brick-soft);
+    border-radius: 4px;
+    padding: .65rem .75rem;
+  }
+  textarea { min-height: 8rem; resize: vertical; }
+  .hint { font-size: .875rem; color: var(--brick-soft); margin-top: .35rem; }
+  .status { font-weight: 600; min-height: 1.5em; }
+  .status.err { color: #A3261B; }
+
+  /* ---------- footer ---------- */
+  footer { background: var(--brick); color: #C9D2DD; padding-block: 2.5rem; font-size: .9375rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; }
+  footer .wordmark { color: var(--mist); font-size: 1.5rem; display: block; margin-bottom: .5rem; }
+  footer p { max-width: 36rem; }
+
+  /* the one moment of motion: the chalk line gets snapped */
+  @media (prefers-reduced-motion: no-preference) {
+    .chalkline { transform-origin: left center; animation: snap .55s cubic-bezier(.2,.9,.2,1) .25s backwards; }
+    @keyframes snap { from { transform: scaleX(0); } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+
+  @media (max-width: 40rem) {
+    .top nav li.opt { display: none; }
+    .hero .lede { font-size: 1.125rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="draft" id="draft" hidden></div>
+
+<div class="hero plaster">
+  <header class="wrap top">
+    <a class="wordmark display" href="#top" id="top">Traders R Us</a>
+    <nav aria-label="Main">
+      <ul>
+        <li class="opt"><a href="#work">Work I take on</a></li>
+        <li class="opt"><a href="#steps">How a job runs</a></li>
+        <li><a class="btn" href="#quote">Ask for a quote</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="wrap hero-body">
+    <h1 class="display">The builder who quotes your job is the builder who does it.</h1>
+
+    <div class="chalkline" aria-hidden="true"></div>
+
+    <p class="lede">Traders R Us is one builder working for myself<span id="area-inline"></span>, on business premises and on people's homes. No sales team and no call centre. You deal with me from the first visit to the final tidy-up.</p>
+
+    <div class="actions">
+      <a class="btn" href="#quote">Ask for a quote</a>
+      <a class="btn plain" id="call-btn" href="#quote" hidden></a>
+    </div>
+
+    <!-- pencil marks: decoration only -->
+    <div class="pencil p-height" aria-hidden="true">
+      <svg viewBox="0 0 22 400" preserveAspectRatio="none">
+        <line x1="11" y1="4" x2="11" y2="396"/>
+        <path d="M3 14 L11 3 L19 14"/>
+        <path d="M3 386 L11 397 L19 386"/>
+        <line x1="1" y1="2" x2="21" y2="2"/>
+        <line x1="1" y1="398" x2="21" y2="398"/>
+      </svg>
+      <span>2400</span>
+    </div>
+    <div class="pencil p-level" aria-hidden="true">level &#10003;</div>
+    <div class="pencil p-socket" aria-hidden="true">
+      <svg width="54" height="34" viewBox="0 0 54 34"><path d="M2 3 L52 2 L51 32 L3 31 Z"/><path d="M4 5 L50 30 M50 4 L5 29"/></svg>
+      <span>dbl skt</span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="work" id="work">
+    <div class="wrap">
+      <h2 class="display">Work I take on</h2>
+      <div class="sides">
+        <div class="side" id="business">
+          <h3 class="display">For businesses</h3>
+          <p class="who">Offices, shops, units and landlords. Work planned around your opening hours.</p>
+          <dl>
+            <div class="job"><dt>Office and shop fit-outs</dt><dd>Partitions, ceilings, floors, counters and decoration, ready to trade from.</dd></div>
+            <div class="job"><dt>Commercial refurbishment</dt><dd>Stripping out and rebuilding tired premises, one area at a time if you need to stay open.</dd></div>
+            <div class="job"><dt>Units and workshops</dt><dd>Blockwork, mezzanine bases, door openings, concrete floors and yard repairs.</dd></div>
+            <div class="job"><dt>Landlord and end-of-lease work</dt><dd>Putting a property back in order between tenants or before you hand the keys back.</dd></div>
+            <div class="job"><dt>Repairs and upkeep</dt><dd>One number to call when something on the building needs fixing.</dd></div>
+          </dl>
+        </div>
+        <div class="side" id="home">
+          <h3 class="display">For homes</h3>
+          <p class="who">Homeowners, from a full extension down to a single repair.</p>
+          <dl>
+            <div class="job"><dt>Extensions</dt><dd>Single and two-storey, from the footings up to the finish.</dd></div>
+            <div class="job"><dt>Renovations</dt><dd>Knocking through, moving walls and bringing tired rooms up to date.</dd></div>
+            <div class="job"><dt>Kitchens and bathrooms</dt><dd>Strip-out, fitting, tiling and making good.</dd></div>
+            <div class="job"><dt>Brickwork, plastering and render</dt><dd>New walls, repointing, skims and patch repairs, inside and out.</dd></div>
+            <div class="job"><dt>Patios, paths and drives</dt><dd>Groundwork, paving, edging and drainage.</dd></div>
+            <div class="job"><dt>Small jobs</dt><dd>Lintels, doors, fencing, damp patches and the jobs bigger firms won't price.</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="aside">Not sure your job is on the list? <a href="#quote">Ask anyway</a>. If it isn't something I do, I'll tell you straight.</p>
+    </div>
+  </section>
+
+  <section class="steps" id="steps">
+    <div class="wrap">
+      <h2 class="display">How a job runs</h2>
+      <ol>
+        <li><h3>You get in touch</h3><p>Tell me what you need, by phone or with the form below.</p></li>
+        <li><h3>I come and look</h3><p>I visit, measure up and talk through what you want done.</p></li>
+        <li><h3>You get a written quote</h3><p>A price, what it includes, and when I can start.</p></li>
+        <li><h3>I do the work</h3><p>I turn up when I say I will and keep you posted as it goes.</p></li>
+        <li><h3>We walk round together</h3><p>We check the finished job before the final payment.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="plaster" id="quote">
+    <div class="wrap">
+      <h2 class="display">Ask for a quote</h2>
+      <div class="quote-grid">
+        <div class="direct">
+          <p>Call, email or fill in the form. The more you can tell me about the job, the closer my first answer will be.</p>
+          <dl>
+            <div><dt>Phone</dt><dd><a data-biz="phone" data-missing="phone number to add"></a></dd></div>
+            <div><dt>Email</dt><dd><a data-biz="email" data-missing="email address to add"></a></dd></div>
+            <div><dt>Area covered</dt><dd><span data-biz="area" data-missing="area to add"></span></dd></div>
+          </dl>
+        </div>
+
+        <form id="quote-form" novalidate>
+          <div>
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="f-phone">Phone number</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" required>
+          </div>
+          <div>
+            <label for="f-postcode">Postcode of the job</label>
+            <input id="f-postcode" name="postcode" autocomplete="postal-code">
+          </div>
+          <div>
+            <label for="f-for">Who is the work for?</label>
+            <select id="f-for" name="for">
+              <option>My home</option>
+              <option>My business</option>
+              <option>A property I let out</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="f-type">Type of work</label>
+            <select id="f-type" name="type">
+              <optgroup label="For businesses">
+                <option>Office or shop fit-out</option>
+                <option>Commercial refurbishment</option>
+                <option>Unit or workshop</option>
+                <option>Landlord or end-of-lease work</option>
+                <option>Business repairs and upkeep</option>
+              </optgroup>
+              <optgroup label="For homes">
+                <option>Extension</option>
+                <option>Renovation</option>
+                <option>Kitchen or bathroom</option>
+                <option>Brickwork, plastering or render</option>
+                <option>Patio, path or drive</option>
+                <option>Small job</option>
+              </optgroup>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="f-details">What needs doing?</label>
+            <textarea id="f-details" name="details" required></textarea>
+            <p class="hint">Rough sizes, what's there now and when you'd like it done all help.</p>
+          </div>
+          <div class="full">
+            <button class="btn" type="submit">Open email with these details</button>
+            <p class="hint">This opens your email app with the message written out. Nothing is sent until you press send.</p>
+          </div>
+          <p class="full status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span class="wordmark display">Traders R Us</span>
+      <p>Traders R Us is the trading name of <span data-biz="owner" data-missing="trader's name to add"></span>, a sole trader. <span data-biz="address" data-missing="business address to add"></span></p>
+    </div>
+    <p>&copy; <span id="year"></span> Traders R Us</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var B = BUSINESS;
+  var labels = { owner: "the trader's name", phone: "a phone number", email: "an email address", area: "the area covered", address: "a business address" };
+
+  document.querySelectorAll("[data-biz]").forEach(function (el) {
+    var key = el.dataset.biz, val = (B[key] || "").trim();
+    if (!val) {
+      el.textContent = el.dataset.missing;
+      el.classList.add("todo");
+      el.removeAttribute("href");
+      return;
+    }
+    el.textContent = val;
+    if (el.tagName === "A") {
+      el.href = key === "phone" ? "tel:" + val.replace(/[^\d+]/g, "") : "mailto:" + val;
+    }
+  });
+
+  if (B.area.trim()) {
+    document.getElementById("area-inline").textContent = ", covering " + B.area.trim();
+    document.title = "Traders R Us | Builder for businesses and homes in " + B.area.trim();
+  }
+  if (B.phone.trim()) {
+    var call = document.getElementById("call-btn");
+    call.textContent = "Call " + B.phone.trim();
+    call.href = "tel:" + B.phone.replace(/[^\d+]/g, "");
+    call.hidden = false;
+  }
+
+  var missing = Object.keys(labels).filter(function (k) { return !(B[k] || "").trim(); });
+  if (missing.length) {
+    var bar = document.getElementById("draft");
+    var list = missing.map(function (k) { return labels[k]; });
+    var text = list.length > 1 ? list.slice(0, -1).join(", ") + " and " + list[list.length - 1] : list[0];
+    bar.textContent = "Draft, not ready for customers yet. Still needs " + text + ".";
+    bar.hidden = false;
+    // keep the unfinished draft out of search results until the details are in
+    var robots = document.createElement("meta");
+    robots.name = "robots"; robots.content = "noindex";
+    document.head.appendChild(robots);
+  }
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var form = document.getElementById("quote-form"), status = document.getElementById("form-status");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    status.className = "full status";
+    var f = form.elements;
+    var need = [["name", "your name"], ["phone", "a phone number"], ["details", "what needs doing"]]
+      .filter(function (p) { return !f[p[0]].value.trim(); });
+    if (need.length) {
+      status.classList.add("err");
+      status.textContent = "Add " + need.map(function (p) { return p[1]; }).join(" and ") + " so I can get back to you.";
+      f[need[0][0]].focus();
+      return;
+    }
+    if (!B.email.trim()) {
+      status.classList.add("err");
+      status.textContent = "This draft has no email address yet, so the message has nowhere to go.";
+      return;
+    }
+    var body = [
+      "Name: " + f.name.value.trim(),
+      "Phone: " + f.phone.value.trim(),
+      "Postcode: " + (f.postcode.value.trim() || "not given"),
+      "Work is for: " + f["for"].value,
+      "Type of work: " + f.type.value,
+      "",
+      f.details.value.trim()
+    ].join("\n");
+    window.location.href = "mailto:" + B.email.trim() +
+      "?subject=" + encodeURIComponent("Quote request: " + f.type.value) +
+      "&body=" + encodeURIComponent(body);
+    status.textContent = "Email opened. Press send in your email app to finish.";
+  });
+})();
+</script>
+</body>
+</html>
